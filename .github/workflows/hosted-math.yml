@@ -1,0 +1,77 @@
+name: Check hosted mathematics
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE_COMMIT: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out the proposed source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Prepare and verify the public capture tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/hosted-tools"
+          cd "$RUNNER_TEMP/hosted-tools"
+          base=https://raw.githubusercontent.com/GoGoKo699/Quantum-Memory-Calibration/5ac96ffd0d7a3d5ac96195d9b74f53f022b1a468/verification/hosted_math
+          while read -r expected file; do
+            curl --fail --silent --show-error --location "$base/$file" --output "$file"
+            test "$(git hash-object "$file")" = "$expected"
+          done <<'HASHES'
+          e8d2c87b345b1c94c11e01b8661f92e4abf8d97d capture_hosted_math.cjs
+          f83ea9da799bee0b53bd5c57315ae2b4b2d9de43 probe_hosted_math.cjs
+          1d3bf9810d0dfadb844a48b354af80f9b66924bc check_rendered_math.py
+          HASHES
+          npm install --prefix "$RUNNER_TEMP/hosted-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/hosted-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Probe a representative mathematical page
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/hosted-runtime/node_modules"
+          page=science/model.md
+          if ! test -f "$page"; then
+            page=README.md
+          fi
+          node "$RUNNER_TEMP/hosted-tools/probe_hosted_math.cjs" \
+            --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" \
+            --revision "$SOURCE_COMMIT" --page "$page" --output "$RUNNER_TEMP/probe"
+      - name: Compare all mathematical pages at both widths
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/hosted-runtime/node_modules"
+          capture=(node "$RUNNER_TEMP/hosted-tools/capture_hosted_math.cjs" --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$SOURCE_COMMIT")
+          "${capture[@]}" --output "$RUNNER_TEMP/first" || {
+            status=$?
+            if test -f "$RUNNER_TEMP/first/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$RUNNER_TEMP/first/hosted-report.json"; then
+              "${capture[@]}" --resume-from "$RUNNER_TEMP/first" --output "$RUNNER_TEMP/resumed"
+            else
+              exit "$status"
+            fi
+          }
+      - name: Save the comparison reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-math-${{ env.SOURCE_COMMIT }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/probe
+            ${{ runner.temp }}/first
+            ${{ runner.temp }}/resumed
+          if-no-files-found: error
+          retention-days: 14
