@@ -10,7 +10,7 @@ Let each of $`n`$ original register pairs have local dimension $`d\geq 2`$. Part
 P_s=\prod_{j=1}^B\frac{I+s_j F_j}{2}.
 ```
 
-The $`P_s`$ are orthogonal and sum to the identity. A Lüders measurement reports $`s`$ with probability $`\operatorname{Tr}(P_s\rho)`$. Its unnormalized quantum output is $`P_s\rho P_s`$. Each lab receives a copy of the same classical flag, and each keeps the output registers bearing its original labels. The completely positive trace-preserving map is
+The $`P_s`$ are orthogonal and sum to the identity. A Lüders measurement reports $`s`$ with probability $`\mathrm{Tr}(P_s\rho)`$. Its unnormalized quantum output is $`P_s\rho P_s`$. Each lab receives a copy of the same classical flag, and each keeps the output registers bearing its original labels. The completely positive trace-preserving map is
 
 ```math
 \mathcal M_{B,D}(\rho)

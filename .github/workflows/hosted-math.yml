@@ -28,6 +28,7 @@ jobs:
         with:
           node-version: '22'
       - name: Prepare and verify the public capture tools
+        id: prepare
         run: |
           mkdir -p "$RUNNER_TEMP/hosted-tools"
           cd "$RUNNER_TEMP/hosted-tools"
@@ -53,6 +54,7 @@ jobs:
             --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" \
             --revision "$SOURCE_COMMIT" --page "$page" --output "$RUNNER_TEMP/probe"
       - name: Compare all mathematical pages at both widths
+        if: "!cancelled() && steps.prepare.outcome == 'success'"
         run: |
           export NODE_PATH="$RUNNER_TEMP/hosted-runtime/node_modules"
           capture=(node "$RUNNER_TEMP/hosted-tools/capture_hosted_math.cjs" --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$SOURCE_COMMIT" --contract "$GITHUB_WORKSPACE/verification/math-contract.json")

@@ -54,7 +54,7 @@ The $`B`$-block outcome $`y=(y_1,\ldots,y_B)`$ has probability $`\pi_y=\prod_i a
 
 ```math
 b_y(T)=\prod_{i\in T}a_{-y_i}\prod_{i\notin T}a_{y_i},
-\qquad \operatorname{SR}(e_T)=m^{|T|}.
+\qquad \mathrm{SR}(e_T)=m^{|T|}.
 ```
 
 Each $`e_T`$ is flat on its Schmidt support. Different subsets have orthogonal supports **in each lab**. Thus we know the Schmidt coefficients of any coherent sum of these terms, including the normalized sum above the cutoff.
