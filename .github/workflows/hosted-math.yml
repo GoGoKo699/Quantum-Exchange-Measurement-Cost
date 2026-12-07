@@ -55,7 +55,7 @@ jobs:
       - name: Compare all mathematical pages at both widths
         run: |
           export NODE_PATH="$RUNNER_TEMP/hosted-runtime/node_modules"
-          capture=(node "$RUNNER_TEMP/hosted-tools/capture_hosted_math.cjs" --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$SOURCE_COMMIT")
+          capture=(node "$RUNNER_TEMP/hosted-tools/capture_hosted_math.cjs" --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" --revision "$SOURCE_COMMIT" --contract "$GITHUB_WORKSPACE/verification/math-contract.json")
           "${capture[@]}" --output "$RUNNER_TEMP/first" || {
             status=$?
             if test -f "$RUNNER_TEMP/first/hosted-report.json" && grep -Eq 'HTTP (502|503|504)' "$RUNNER_TEMP/first/hosted-report.json"; then

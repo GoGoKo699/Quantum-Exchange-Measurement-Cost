@@ -22,7 +22,7 @@ For $`B`$ equal blocks of local dimension $`D`$, allowing at most $`k`$ slots gi
 \varepsilon_k=\sqrt{\Pr[X>k]}.
 ```
 
-The protocol uses at most $`B+2k\log_2 D`$ ebits up to integer rounding. For fixed $`B`$ as $`D`$ grows, a protocol that improves on this error by a fixed amount needs at least $`2(k+1)\log_2 D-O_B(1)`$ ebits (the constant also depends on the requested improvement). Thus the binomial tail determines the leading entanglement cost at each fixed error. [Construction and error witness](science/coherent-routing.md) · [Optimality and finite-dimension bound](science/finite-block-frontier.md)
+The protocol uses at most $`B+2k\log_2 D`$ ebits up to integer rounding. Fix the block count $`B`$ and $`k\lt B`$. As $`D`$ grows, beating this error by any fixed margin $`\delta>0`$ requires at least $`2(k+1)\log_2 D-O_{B,\delta}(1)`$ ebits. Thus the binomial tail determines the leading entanglement cost at each fixed error. [Construction and error witness](science/coherent-routing.md) · [Optimality and finite-dimension bound](science/finite-block-frontier.md)
 
 ## Read or reproduce the result
 

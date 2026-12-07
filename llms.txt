@@ -1,0 +1,20 @@
+# Quantum Exchange Measurement Cost
+
+Question: how does initial shared entanglement depend on which exchange signs two labs measure when they must keep the projected state?
+
+Read README.md for the three nested measurements on ququart strings. In science/model.md the local dimension of one elementary register is d, the local dimension of a whole block is D, and B counts the blocks. Each lab receives its output registers and a copy of the classical sign string. All statements about approximation use half the diamond norm and parallel access to the full input.
+
+## Proofs
+
+- science/coherent-routing.md — control preparation, reversible packing, two-way teleportation, and the orthogonal-input error witness.
+- science/finite-block-frontier.md — the fixed-B, large-D cutoffs; a finite-dimensional converse with conditional Schmidt spectra.
+- science/resolution-cost.md — the distinct growing-block limits, entropy continuity, and the paid-input improvement to the finest partition lower bound.
+- science/literature.md and references/references.bib — earlier protocols, generic converses, and the new comparison.
+
+## Learning and verification
+
+- learning/WATROUS_BRIDGE.md — sections of the selected textbook, notation, and their application to the three proofs.
+- learning/MILESTONES.md — 30 questions with dependencies, understanding targets and scientific references.
+- verification/README.md and scripts/verify_exchange.py — reproducible finite checks and their scope.
+
+Keep the measured projectors and the returned-state instruments distinct when explaining coarse-graining. At fixed local dimension four the individual-sign rate is bounded above by 3 and below by 2.80057. Its optimum is open. The threshold law holds at fixed B with D growing.
