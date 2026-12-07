@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "expressions": [
+    {
+      "path": "README.md",
+      "index": 11,
+      "source_sha256": "f9f5a4eb084416c4f5fac5e2105f6d95f0031b0755a0663c6c239ab611befa0a",
+      "expected_text": "εk=Pr[X>k]."
+    },
+    {
+      "path": "README.md",
+      "index": 12,
+      "source_sha256": "c07ce0b73c6a166a7a194960cdfc06cfd5f951fe91a9d4a49871a4055258eb02",
+      "expected_text": "B+2klog2D"
+    },
+    {
+      "path": "README.md",
+      "index": 14,
+      "source_sha256": "f50b771d5901384aa48a952fe4da4d783bc4cc5623851a6584b0da03f970bc3f",
+      "expected_text": "k<B"
+    },
+    {
+      "path": "README.md",
+      "index": 17,
+      "source_sha256": "16000c5402f2096d85d42f2625e52f41ec7bf55a72b417f5d0f243700b3b8810",
+      "expected_text": "2(k+1)log2D−OB,δ(1)"
+    },
+    {
+      "path": "science/resolution-cost.md",
+      "index": 6,
+      "source_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+      "expected_text": "4"
+    },
+    {
+      "path": "science/resolution-cost.md",
+      "index": 8,
+      "source_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+      "expected_text": "2"
+    },
+    {
+      "path": "science/resolution-cost.md",
+      "index": 10,
+      "source_sha256": "eaa3d664d1cb08856addac47f5ca24817afd2e7ad0503afc2b6213f84e1ed9ac",
+      "expected_text": "2.8005772155...≤R≤3"
+    },
+    {
+      "path": "science/resolution-cost.md",
+      "index": 140,
+      "source_sha256": "fb8ff0aa7be7560636cd2fd292852f4273d934a648b76bb1e37d9d3c5b0fd597",
+      "expected_text": "R≥2.8005772155435886..."
+    },
+    {
+      "path": "science/coherent-routing.md",
+      "index": 58,
+      "source_sha256": "164953545494177585d2b1b60b59a18b1cffed286586dd33f5cc767eae5b3a29",
+      "required_text": [
+        "=2−B",
+        "j=k+1",
+        "(Bj)"
+      ]
+    },
+    {
+      "path": "science/finite-block-frontier.md",
+      "index": 18,
+      "source_sha256": "bfd475c67d8242082ba62703013edaf93861a4ead9fbbfa89c677fb4d3a296ec",
+      "expected_text": "liminfD→∞e(ΛD)≥qk."
+    },
+    {
+      "path": "science/finite-block-frontier.md",
+      "index": 23,
+      "source_sha256": "20a3c383dc2ee1b6149c7278522a8f4b818c9c1c169b94ae509412595fe64438",
+      "expected_text": "EB,D(ε)=2kεlog2D+OB,ε(1)."
+    },
+    {
+      "path": "science/model.md",
+      "index": 10,
+      "source_sha256": "38449a17ba2d56ece9f4e96d8d82032b9bc53e44ac68fef791a6d4adee78893e",
+      "required_text": [
+        "Ps=",
+        "j=1",
+        "I+sjFj",
+        "2."
+      ]
+    }
+  ]
+}
